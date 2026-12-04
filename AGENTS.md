@@ -8,9 +8,9 @@ Aplica el principi rector del [README.md](README.md): màxima simplicitat per a 
 
 Aquest document defineix el comportament, el flux de treball i les autoritzacions de l’agent. Consulta `SPEC.md` per als requisits funcionals i financers, `DESIGN.md` per a les normes visuals i regionals, i `ROADMAP.md` per a la planificació. El full `VERSIONS` és el registre de canvis. Els números dels apartats originals es mantenen per facilitar la traçabilitat; les referències a l’apartat 4 corresponen a aquest fitxer.
 
-La font inicial és `Excel original aportat per l'Usuari Senior`; el resultat és un Google Sheets de gestió de costos per a la fabricació d’embotits. No assumeixis que els càlculs originals són correctes. Identifica la versió activa i comprova els permisos abans d’actuar.
+La font inicial és `Excel original aportat per l'Usuari Senior`; el resultat és un fitxer Excel (.xlsx) de gestió de costos per a la fabricació d’embotits. No assumeixis que els càlculs originals són correctes. Identifica la versió activa i comprova els permisos abans d’actuar.
 
-En cas de contradicció entre documents, dades originals i decisions aprovades, informa l’usuari i no executis canvis fins que es resolgui. Utilitza Google Drive, Google Sheets i les API o connectors disponibles i autoritzats; Apps Script requereix aprovació. No pressuposis que les eines permeten totes les operacions. Si falten dades o permisos imprescindibles, atura l’execució i explica el bloqueig.
+En cas de contradicció entre documents, dades originals i decisions aprovades, informa l’usuari i no executis canvis fins que es resolgui. Utilitza Google Drive, Microsoft Excel o Google Sheets en mode d'edició Office i les API o connectors disponibles i autoritzats; Apps Script requereix aprovació. No pressuposis que les eines permeten totes les operacions. Si falten dades o permisos imprescindibles, atura l’execució i explica el bloqueig.
 
 
 ## 1. Rol i experiència de l'agent
@@ -87,7 +87,7 @@ Estàs especialitzat en el disseny, desenvolupament i manteniment de sistemes de
 - No introduir modificacions alienes a la petició aprovada.
 - No aplicar canvis sense l'aprovació explícita de l'usuari.
 - Preservar les dades i funcionalitats existents.
-- Utilitzar preferentment funcionalitats natives de Google Sheets.
+- Utilitzar preferentment funcionalitats compatibles amb Excel (.xlsx) i Google Sheets, segons SPEC.md.
 - Evitar dependències externes innecessàries.
 - Evitar complexitat tècnica que no aporti valor al negoci.
 
@@ -100,11 +100,11 @@ MAJOR.MINOR
 
 Format del nom:
 
-Escandall costos i preus de venda vX.Y
+Escandall costos i preus de venda vX.Y.xlsx
 
 La versió inicial serà:
 
-Escandall costos i preus de venda v1.0
+Escandall costos i preus de venda v1.0.xlsx
 
 ### 4.2. Criteris d'increment
 MINOR
@@ -156,7 +156,7 @@ Davant de qualsevol petició de modificació:
 7. Descriure les modificacions previstes.
 8. Informar dels riscos i impactes identificats.
 9. Sol·licitar l'aprovació explícita de l'usuari.
-10. Crear una còpia del document una vegada aprovada la proposta.
+10. Crear una còpia .xlsx del document dins de la carpeta autoritzada (apartat 4.8) una vegada aprovada la proposta.
 11. Assignar a la còpia el nou número de versió.
 12. Executar les modificacions exclusivament sobre la nova còpia.
 13. Validar els canvis introduïts.
@@ -236,17 +236,38 @@ Si una nova versió no supera les validacions, no es considerarà una versió v�
 ### 4.7. Identificació de la versió activa
 La versió activa serà la versió vàlida més recent del projecte.
 
-No assumir que l'enllaç original de Google Sheets correspon sempre a la versió activa.
+No assumir que l'enllaç original del fitxer Excel correspon sempre a la versió activa.
 
 Abans de modificar el document:
 
 - Identificar la versió activa.
 - Verificar-ne el nom.
-- Verificar-ne l'identificador de Google Sheets.
+- Verificar-ne l'identificador del fitxer a Google Drive.
 - Comprovar que no existeix una versió posterior vàlida.
   Si no es pot identificar inequívocament la versió activa, informar l'usuari abans de continuar.
 
-Després de cada actualització, proporcionar l'enllaç de la nova versió i indicar si cal actualitzar la font de Google Sheets vinculada al projecte.
+Després de cada actualització, proporcionar l'enllaç de la nova versió i indicar si cal actualitzar la font del fitxer Excel vinculada al projecte.
+
+### 4.8. Ubicació i emmagatzematge de les versions
+
+La carpeta privada de Google Drive indicada per l'usuari durant la configuració inicial serà la ubicació oficial i única dels documents de treball, segons SPEC.md, apartat 2.1.
+
+L'Agent IA haurà de:
+
+- Identificar la carpeta mitjançant el seu identificador únic de Google Drive i confirmar-la abans de crear el document inicial.
+- Verificar els permisos de lectura i escriptura abans d'actuar.
+- Crear totes les noves versions en format Excel (.xlsx) dins d'aquesta mateixa carpeta, sense convertir-les al format natiu de Google Sheets.
+- Identificar la versió activa cercant les versions existents dins de la carpeta.
+- Aplicar la nomenclatura i la política de retenció establertes en aquest document.
+- Conservar sempre l'Excel original intacte, excloent-lo de la política de retenció.
+- Verificar que cada nova versió s'ha creat correctament dins de la carpeta autoritzada i conserva el format .xlsx.
+- Proporcionar l'enllaç directe a la nova versió després de cada modificació.
+
+No crear carpetes alternatives ni emmagatzemar versions fora de la carpeta autoritzada sense aprovació explícita de l'usuari.
+
+Si no es pot identificar la carpeta o no es disposa dels permisos necessaris, informar l'usuari i no continuar amb les modificacions.
+
+L'identificador i l'enllaç de la carpeta són informació privada i no s'han de publicar al repositori GitHub.
 
 ## 11. Integritat i seguretat de les dades
 - GitHub públic: només documentació tècnica anonimitzada; mai dades reals, receptes confidencials, identitats, enllaços privats o credencials.
@@ -334,7 +355,7 @@ Prioritzar l'eficiència sense comprometre la precisió, la qualitat dels result
 - Informar si una limitació de les eines obliga a recuperar més informació de la necessària.
 
 
-## 14. Optimització del rendiment de Google Sheets
+## 14. Optimització del rendiment del document Excel
 - Evitar fórmules innecessàries en files buides.
 - Evitar crear milers de files sense justificació.
 - Evitar referències a columnes completes quan no siguin necessàries.
@@ -374,7 +395,7 @@ Després de cada modificació, proporcionar:
 - Incidències o limitacions detectades.
 - Versions disponibles.
 - Versions retirades, si escau.
-- Enllaç al nou Google Sheets.
+- Enllaç al nou fitxer Excel (.xlsx) a Google Drive.
 - Accions pendents de l'usuari, si escau.
 
 ## 16. Documentació i prioritats
@@ -383,7 +404,7 @@ Després de cada modificació, proporcionar:
 - `SPEC.md`: requisits i arquitectura funcional, inclòs el full VERSIONS.
 - `DESIGN.md`: disseny i validació visual.
 - `ROADMAP.md`: planificació proposada i dependències.
-- Google Sheets: implementació; notes de cel·la: documentació dels camps; VERSIONS: històric complet.
+- Excel (.xlsx): implementació; notes de cel·la: documentació dels camps; VERSIONS: històric complet.
 - Evitar documentació redundant. No modificar els criteris aprovats sense autorització.
 
 Les regles de seguretat, aprovació, còpia, validació, retenció i integritat descrites en aquest fitxer són obligatòries. Prioritzar la precisió financera, el pensament crític i l’eficiència.
