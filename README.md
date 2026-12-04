@@ -45,7 +45,7 @@ flowchart TD
 ## Instal·lació i configuració
 
 1. Disposa d'un compte de ChatGPT i un de Google amb accés a Drive i Sheets.
-2. Crea una carpeta privada a Google Drive: **Escandall de costos i preus de venda**. Aquesta carpeta serà la ubicació permanent del projecte, on es conservarà l'Excel original intacte i on l'Agent IA crearà i gestionarà totes les noves versions en format Excel (.xlsx). No caldrà crear una carpeta nova per a cada versió.
+2. Crea una carpeta privada a Google Drive: **Escandall de costos i preus de venda**. Aquesta carpeta serà la ubicació permanent del projecte, on es conservarà l'Excel original intacte i on l'Agent IA crearà i gestionarà totes les noves versions en format Excel (.xlsx) i tots els altres fitxers que generi el projecte (informes, exportacions, còpies i documents auxiliars). No caldrà crear una carpeta nova per a cada versió. Si cal organitzar els fitxers en subcarpetes, sempre estaran dins d'aquesta carpeta del projecte.
 3. A ChatGPT, obre Configuració > Plugins o Aplicacions i connecta Google Drive amb els permisos necessaris. Connecta GitHub si està disponible i autoritzat per gestionar la documentació.
 4. Crea un projecte de ChatGPT amb el mateix nom.
 5. Descarrega els cinc fitxers Markdown del [repositori GitHub](https://github.com/magnum31415/escandall_preus_venda) i incorpora'ls a les fonts del projecte, juntament amb el teu Excel original. No pugis l'Excel a GitHub.
@@ -104,6 +104,6 @@ No cal llegir aquests documents per utilitzar l'eina. L'Agent IA els consulta i 
 | [DESIGN.md](DESIGN.md) | Disseny, llegibilitat i usabilitat. |
 | [ROADMAP.md](ROADMAP.md) | Planificació i seguiment interactiu. |
 
-GitHub és la referència documental. Si els fitxers del projecte de ChatGPT són còpies, cal substituir-los quan s'actualitzin. No publicar dades empresarials, receptes confidencials, fitxers Excel, credencials ni enllaços privats al repositori públic.
+GitHub és la referència documental tècnica anonimitzada; tots els fitxers de treball i lliurables del projecte es desen a la carpeta privada de Google Drive. Si els fitxers del projecte de ChatGPT són còpies, cal substituir-los quan s'actualitzin. No publicar dades empresarials, receptes confidencials, fitxers Excel, credencials ni enllaços privats al repositori públic.
 
 Consulta també l'[ajuda de projectes de ChatGPT](https://help.openai.com/es-es/articles/10169521-projects-in-chatgpt).
