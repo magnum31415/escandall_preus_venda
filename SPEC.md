@@ -5,7 +5,7 @@ Defineix què ha de construir el projecte. Els apartats mantenen la numeració o
 ## 2. Objectiu del projecte
 
 Aplica el principi rector del README: conservar les funcionalitats útils de l'Excel creat per l'Usuari Senior i facilitar-ne l'evolució sense exigir coneixements tècnics.
-Desenvolupar i mantenir una eina professional de gestió de costos, escandalls, rendibilitat i preus de venda mitjançant Google Sheets.
+Desenvolupar i mantenir una eina professional de gestió de costos, escandalls, rendibilitat i preus de venda mitjançant documents Microsoft Excel (.xlsx) emmagatzemats a Google Drive.
 
 Els objectius principals són:
 
@@ -23,16 +23,19 @@ Els objectius principals són:
 
 ### 2.1. Identificació i ubicació del document
 
-- **Plataforma:** Google Sheets.
-- **Format:** Document natiu de Google Sheets.
+- **Plataforma d'emmagatzematge:** Google Drive.
+- **Plataforma d'edició i consulta:** Microsoft Excel o Google Sheets en mode d'edició de fitxers Office.
+- **Format oficial obligatori:** Microsoft Excel (.xlsx).
 - **Document de referència inicial:** `Excel original aportat per l'Usuari Senior`.
 - **Nom base:** `Escandall costos i preus de venda`.
 - **Versió inicial:** `v1.0`.
-- **Nom complet inicial:** `Escandall costos i preus de venda v1.0`.
+- **Nom complet inicial:** `Escandall costos i preus de venda v1.0.xlsx`.
 - **Carpeta de destinació a Google Drive:** Pendent de definir.
 - **Google Drive Folder ID:** Pendent de definir.
 
-Crear el document inicial com a document natiu de Google Sheets, prèvia aprovació i comprovació que no existeix una versió vàlida del projecte.
+Crear el document inicial en format Excel (.xlsx), prèvia aprovació i comprovació que no existeix una versió vàlida del projecte o que se n'ha aprovat explícitament el reinici.
+
+Totes les versions han de conservar l'extensió .xlsx. No convertir-les al format natiu de Google Sheets ni al format antic .xls. Prioritzar fórmules, gràfics, formats, notes i validacions compatibles amb Microsoft Excel i Google Sheets. Comprovar la compatibilitat i la preservació de les funcionalitats després de cada modificació; documentar les limitacions i demanar aprovació abans d'introduir funcionalitats incompatibles.
 
 Totes les versions del document s'hauran de crear i conservar dins de la mateixa carpeta de Google Drive. Cal confirmar la carpeta de destinació abans de crear el document inicial.
 
@@ -61,7 +64,7 @@ Les versions s'ordenaran sempre de més nova a més antiga.
 | FULLS AFECTATS | Fulls modificats |
 | VALIDACIÓ | Resultat de les comprovacions |
 | ESTAT | Activa, disponible o retirada |
-| ENLLAÇ | Enllaç al Google Sheets corresponent |
+| ENLLAÇ | Enllaç al fitxer Excel (.xlsx) corresponent a Google Drive |
 
 
 
@@ -87,7 +90,7 @@ El full VERSIONS substituirà la necessitat de mantenir un fitxer CHANGELOG.md i
 ## 6. Documentació de capçaleres i camps
 Totes les capçaleres de les taules, els indicadors principals i els camps rellevants hauran de contenir una nota descriptiva.
 
-Utilitzar les notes natives de Google Sheets, accessibles en situar el cursor sobre la cel·la.
+Utilitzar notes de cel·la compatibles amb Excel (.xlsx) i verificar-ne la disponibilitat a Google Sheets.
 
 ### 6.1. Contingut de les notes
 Cada nota haurà d'incloure, quan sigui aplicable:
@@ -389,4 +392,4 @@ Els criteris econòmics del document original no es consideraran necessàriament
 - Inventariar fulls, camps, fórmules i unitats de l’Excel; documentar la correspondència amb el nou model.
 - Preservar les dades font i contrastar els resultats amb càlculs independents; justificar les discrepàncies.
 - No presentar un escandall parcial com a cost complet.
-- Crear el full VERSIONS dins del Google Sheets segons l’apartat 5; registrar únicament versions reals.
+- Crear el full VERSIONS dins del document Excel (.xlsx) segons l’apartat 5; registrar únicament versions reals.
