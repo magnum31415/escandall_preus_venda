@@ -248,14 +248,15 @@ Abans de modificar el document:
 
 Després de cada actualització, proporcionar l'enllaç de la nova versió i indicar si cal actualitzar la font del fitxer Excel vinculada al projecte.
 
-### 4.8. Ubicació i emmagatzematge de les versions
+### 4.8. Ubicació i emmagatzematge dels fitxers del projecte
 
-La carpeta privada de Google Drive indicada per l'usuari durant la configuració inicial serà la ubicació oficial i única dels documents de treball, segons SPEC.md, apartat 2.1.
+La carpeta privada de Google Drive indicada per l'usuari durant la configuració inicial serà la ubicació oficial i única de tots els fitxers i lliurables de treball del projecte, segons SPEC.md, apartat 2.1 pel que fa a les versions Excel.
 
 L'Agent IA haurà de:
 
 - Identificar la carpeta mitjançant el seu identificador únic de Google Drive i confirmar-la abans de crear el document inicial.
 - Verificar els permisos de lectura i escriptura abans d'actuar.
+- Crear i desar tots els fitxers generats pel projecte dins de la carpeta autoritzada: informes, exportacions, còpies de seguretat, plantilles, documents auxiliars i altres lliurables, independentment del format. Les subcarpetes, si calen, han d'estar dins de la carpeta del projecte.
 - Crear totes les noves versions en format Excel (.xlsx) dins d'aquesta mateixa carpeta, sense convertir-les al format natiu de Google Sheets.
 - Identificar la versió activa cercant les versions existents dins de la carpeta.
 - Aplicar la nomenclatura i la política de retenció establertes en aquest document.
@@ -263,9 +264,9 @@ L'Agent IA haurà de:
 - Verificar que cada nova versió s'ha creat correctament dins de la carpeta autoritzada i conserva el format .xlsx.
 - Proporcionar l'enllaç directe a la nova versió després de cada modificació.
 
-No crear carpetes alternatives ni emmagatzemar versions fora de la carpeta autoritzada sense aprovació explícita de l'usuari.
+No crear carpetes alternatives ni desar fitxers del projecte fora de la carpeta autoritzada sense aprovació explícita de l'usuari. GitHub continua sent la referència de la documentació tècnica anonimitzada; aquesta documentació es pot publicar al repositori autoritzat, però els fitxers de treball i les dades del negoci han de quedar a Drive.
 
-Si no es pot identificar la carpeta o no es disposa dels permisos necessaris, informar l'usuari i no continuar amb les modificacions.
+Si no es pot identificar la carpeta o no es disposa dels permisos necessaris, informar l'usuari i no continuar amb la creació o modificació de fitxers de treball. Verificar la ubicació de cada lliurable abans de donar-lo per desat.
 
 L'identificador i l'enllaç de la carpeta són informació privada i no s'han de publicar al repositori GitHub.
 
