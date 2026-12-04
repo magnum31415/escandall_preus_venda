@@ -1,291 +1,109 @@
 # Escandall de costos i preus de venda
 
-## Índex de continguts
+## Índex
+- [Objectiu](#objectiu)
+- [Principi rector](#principi-rector)
+- [Punt de partida: l'Excel existent](#punt-de-partida-lexcel-existent)
+- [Flux inicial del projecte](#flux-inicial-del-projecte)
+- [Instal·lació i configuració](#installació-i-configuració)
+- [Com treballarem amb ChatGPT](#com-treballarem-amb-chatgpt)
+- [Còpies i recuperació](#còpies-i-recuperació)
+- [Documentació tècnica](#documentació-tècnica)
 
-- [Escandall de costos i preus de venda](#escandall-de-costos-i-preus-de-venda)
-  - [Objectiu del projecte](#objectiu-del-projecte)
-  - [Instal·lació, configuració i posada en marxa](#installació-configuració-i-posada-en-marxa)
-  - [Posada en marxa: prompt inicial](#posada-en-marxa-prompt-inicial)
-  - [Desenvolupament i validació](#desenvolupament-i-validació)
-  - [Distribució de la documentació](#distribució-de-la-documentació)
-  - [Metodologia i responsabilitat dels documents](#metodologia-i-responsabilitat-dels-documents)
-  - [Relació entre els documents](#relació-entre-els-documents)
-  - [Treballar habitualment amb el projecte](#treballar-habitualment-amb-el-projecte)
-  - [Manteniment del projecte](#manteniment-del-projecte)
-  - [Documentació de referència](#documentació-de-referència)
+## Objectiu
 
-## Objectiu del projecte
+Evolucionar l'eina existent cap a un Google Sheets fiable i fàcil d'utilitzar per calcular costos de fabricació d'embotits i altres productes alimentaris, escandalls, preus de venda i marges, i simular canvis de costos. No es tracta de començar de zero.
 
-Desenvolupar una eina de gestió en Google Sheets que permeti calcular els costos de fabricació d'embotits i altres productes alimentaris, elaborar escandalls, determinar preus de venda, analitzar marges comercials i simular variacions de costos i preus.
+## Principi rector
 
-L'objectiu principal és facilitar la presa de decisions del negoci mitjançant una eina fiable, intuïtiva, accessible i fàcil de mantenir, que no requereixi coneixements avançats de Google Sheets ni la modificació manual de fórmules durant l'ús habitual.
+**Màxima simplicitat per a l'Usuari Senior, màxim rigor tècnic per a l'Agent IA.**
 
-L'objectiu no és començar de zero: es parteix de l'experiència del negoci i de l'Excel original. ChatGPT ajuda a desenvolupar i mantenir l'eina; l'usuari aporta els criteris de negoci i aprova les decisions importants.
+L'Usuari Senior aporta l'experiència del negoci, explica les necessitats, aprova decisions importants i utilitza l'eina. L'Agent IA assumeix la complexitat tècnica, el desenvolupament, les proves, la documentació i el versionat. Entre solucions equivalents, es tria la més senzilla sense perdre prestacions, fiabilitat ni seguretat. L'eina s'adapta a l'usuari, no a l'inrevés.
 
-## Instal·lació, configuració i posada en marxa
+## Punt de partida: l'Excel existent
 
-### 1. Requisits previs
+L'Usuari Senior ja ha creat un Excel amb els seus coneixements del negoci. Cal incorporar aquest fitxer original a la documentació del projecte privat de ChatGPT i conservar-ne una còpia intacta a Google Drive.
 
-Abans de començar, cal disposar de:
+L'Agent IA analitzarà els fulls, les dades, les fórmules, les unitats, les funcionalitats, els criteris econòmics i les dependències accessibles. Identificarà errors, limitacions i oportunitats de millora; no donarà per correctes tots els càlculs originals. Proposarà què conservar, millorar o substituir seguint AGENTS.md, SPEC.md, DESIGN.md i ROADMAP.md. Explicarà les limitacions i demanarà aprovació abans de modificar o migrar res. No eliminarà funcionalitats ni modificarà criteris de negoci sense aprovació.
 
-- Un compte de ChatGPT.
-- Un compte de Google amb accés a Google Drive i Google Sheets.
-- Accés al connector de Google Drive des de ChatGPT, amb les capacitats necessàries de lectura i escriptura.
-- Els fitxers Markdown de configuració del projecte.
-- El document Excel original que es vol utilitzar com a punt de partida.
-
-### 2. Preparar Google Drive
-
-Crear una carpeta a Google Drive on es conservaran les diferents versions del Google Sheets.
-
-Nom recomanat:
-
-`Escandall de costos i preus de venda`
-
-Conservar també el document Excel original com a referència, sense modificar-lo.
-
-Copiar l'enllaç de la carpeta de Google Drive per poder-lo proporcionar posteriorment a ChatGPT.
-
-### 3. Connectar ChatGPT amb Google Drive
-
-1. Obrir ChatGPT.
-2. Accedir a Configuració.
-3. Accedir a Plugins o Aplicacions.
-4. Cercar Google Drive.
-5. Connectar el compte de Google.
-6. Revisar i acceptar els permisos necessaris.
-7. Comprovar la connexió; l’accés als fitxers concrets es verificarà al pas de vinculació.
-
-La disponibilitat de les operacions de lectura i escriptura dependrà del pla, dels permisos concedits i de les capacitats del connector.
-
-### 4. Crear el projecte a ChatGPT
-
-1. Accedir a l'apartat Projectes de ChatGPT.
-2. Crear un projecte nou.
-3. Assignar-li un nom descriptiu.
-
-Nom recomanat:
-
-`Escandall de costos i preus de venda — Estevet`
-
-4. Obrir el projecte i seguir el pas següent per afegir-hi els documents.
-
-### 5. Incorporar la documentació del projecte
-
-Afegir els documents següents a les fonts del projecte:
-
-- `README.md` i els quatre documents de la [distribució de la documentació](#distribució-de-la-documentació).
-- `002-BLANCA-NEGRA-ESTEVET.xlsx`, el document original de referència.
-
-Els fitxers Markdown ja estan personalitzats per al projecte d'Estevet.
-
-Utilitzar les revisions vigents, sense incorporar còpies contradictòries.
-
-### 6. Configurar les instruccions del projecte
-
-A la configuració del projecte, incorporar les instruccions permanents següents:
-
-> Abans de realitzar qualsevol tasca relacionada amb el projecte, consulta els documents AGENTS.md, SPEC.md, DESIGN.md i ROADMAP.md.
->
-> Respecta les instruccions, els requisits funcionals, els criteris financers, les normes visuals i els procediments de validació que s'hi defineixen.
->
-> Prioritza la simplicitat, la usabilitat, la fiabilitat dels càlculs i l'autonomia de l'usuari.
->
-> No modifiquis cap document sense seguir el procediment d'aprovació i control de versions establert a AGENTS.md.
->
-> Treballa amb autonomia dins de l'abast aprovat i evita preguntes o aprovacions intermèdies innecessàries.
->
-> Comunica't en català, utilitzant un llenguatge clar, pràctic i orientat al negoci.
-
-### 7. Vincular Google Drive amb el projecte
-
-Si l'opció està disponible, afegir com a font del projecte l'enllaç de la carpeta de Google Drive o del Google Sheets existent.
-
-Si no apareix aquesta opció, proporcionar l'enllaç directament en una conversa del projecte i demanar a ChatGPT que l'identifiqui mitjançant el connector de Google Drive.
-
-Cal comprovar que ChatGPT pot:
-
-- Identificar la carpeta de treball.
-- Localitzar el document original.
-- Identificar la versió activa del Google Sheets, si existeix.
-- Consultar els fulls i les dades.
-- Disposar de les capacitats necessàries per crear còpies i executar els canvis aprovats.
-
-No donar per fet que el connector permet modificar documents només perquè en permet la lectura.
-
-### 8. Comprovar la configuració
-
-- [ ] Comptes de ChatGPT i Google disponibles i connector connectat.
-- [ ] Carpeta de treball creada i enllaç identificat.
-- [ ] Projecte creat amb els cinc fitxers Markdown i l'Excel original.
-- [ ] Instruccions permanents configurades.
-- [ ] Accés de lectura i capacitats d'escriptura necessàries verificats (sense modificar dades de negoci).
-- [ ] Si existeix un Google Sheets, versió activa identificada.
-
-Si alguna comprovació falla, resoldre-la abans d'executar canvis. Els noms dels menús poden variar segons la versió de ChatGPT i el compte. No cal instal·lar cap programa local per seguir aquesta guia des del navegador.
-
-## Posada en marxa: prompt inicial
-
-Obrir una conversa dins del projecte, proporcionar-hi l'enllaç de la carpeta de treball si encara no consta a les fonts i copiar el text següent. Aquest prompt només cal executar-lo en inicialitzar o recuperar el context del projecte.
-
-```text
-Llegeix íntegrament AGENTS.md, SPEC.md, DESIGN.md i ROADMAP.md.
-
-Analitza l'Excel original, comprova els permisos i les capacitats del connector de Google Drive i identifica la carpeta de treball i la versió activa del Google Sheets, si existeix. No modifiquis res durant l'anàlisi.
-
-Detecta errors, contradiccions i decisions pendents. Resol les qüestions que ja estiguin documentades. Agrupa en una sola consulta les preguntes imprescindibles de negoci; proposa opcions justificades per a les altres decisions i pren les decisions tècniques reversibles dins de l'abast aprovat. No inventis dades ni criteris econòmics.
-
-Si no existeix cap versió vàlida, proposa crear Escandall costos i preus de venda v1.0. Si existeix, proposa continuar a partir de la versió activa segons AGENTS.md.
-
-Presenta una proposta global amb l'estat actual, les funcionalitats, els canvis, la versió, el commit, els riscos, les decisions pendents i les proves previstes. Agrupa els canvis relacionats. No creïs ni modifiquis documents fins que aprovi la proposta.
-
-Un cop aprovada, executa els canvis i les comprovacions internes amb autonomia dins de l'abast autoritzat. Demana una nova aprovació només quan sigui necessària segons AGENTS.md o apareguin decisions de negoci imprescindibles, riscos significatius o canvis d'abast.
-
-Valida el resultat segons els quatre documents, informa de les proves no executades, les incidències i les limitacions, i lliura l'enllaç de la versió corresponent. No donis per acabades tasques que no hagis executat.
-```
-
-## Desenvolupament i validació
-
-El flux següent resumeix la manera de treballar, sense substituir les fases del ROADMAP ni el procediment d'AGENTS.md.
+## Flux inicial del projecte
 
 ```mermaid
 flowchart TD
-    A[Anàlisi de documents i dades] --> B[Proposta global]
-    B --> C{Usuari aprova?}
-    C -->|No| B
-    C -->|Sí| D[Desenvolupament sobre la còpia autoritzada]
-    D --> E[Proves internes]
-    E --> F{Proves correctes?}
-    F -->|No: corregir dins de l'abast| D
-    F -->|Sí| G[Revisió funcional amb l'usuari]
-    G --> H{Acceptació?}
-    H -->|No| B
-    H -->|Sí| I[Activació i lliurament segons AGENTS]
+    A["Excel original de l'Usuari Senior"] --> B["Incorporació al projecte privat de ChatGPT"]
+    B --> C["Agent IA: anàlisi de dades, fórmules i funcionalitats"]
+    C --> D["Proposta de millores segons els documents tècnics"]
+    D --> E{"Usuari Senior aprova?"}
+    E -->|No| D
+    E -->|Sí| F["Desenvolupament en una còpia de Google Sheets"]
+    F --> G["Proves tècniques, financeres i d'ús"]
+    G --> H{"Resultat acceptat?"}
+    H -->|No| D
+    H -->|Sí| I["Versió activa i seguiment del projecte"]
 ```
 
-L'usuari revisa les funcionalitats, les decisions econòmiques i els riscos importants, no cada detall tècnic. L'agent executa les proves internes sense interrompre'l innecessàriament; qualsevol canvi d'abast segueix el procediment d'aprovació.
+## Instal·lació i configuració
 
-| Validació | Què es comprova | Responsable |
-| --- | --- | --- |
-| Tècnica i regressió | Fórmules, dependències, errors i funcionalitats existents. | Agent |
-| Financera | Costos, minves, marges i preus amb càlculs independents. | Agent |
-| Integritat | Conservació de dades i coherència de totals. | Agent |
-| Visual | Llegibilitat, formats, gràfics i accessibilitat segons DESIGN. | Agent |
-| Funcional i usabilitat | Operacions habituals sense tocar fórmules. | Agent i usuari |
+1. Disposa d'un compte de ChatGPT i un de Google amb accés a Drive i Sheets.
+2. Crea una carpeta privada a Google Drive: **Escandall de costos i preus de venda**. Guarda-hi l'Excel original intacte.
+3. A ChatGPT, obre Configuració > Plugins o Aplicacions i connecta Google Drive amb els permisos necessaris. Connecta GitHub si està disponible i autoritzat per gestionar la documentació.
+4. Crea un projecte de ChatGPT amb el mateix nom.
+5. Descarrega els cinc fitxers Markdown del [repositori GitHub](https://github.com/magnum31415/escandall_preus_venda) i incorpora'ls a les fonts del projecte, juntament amb el teu Excel original. No pugis l'Excel a GitHub.
+6. A les instruccions del projecte, copia el text següent:
 
-Per acceptar l'eina, l'usuari ha de poder actualitzar un ingredient, afegir registres, consultar un escandall i interpretar els resultats de les funcionalitats implementades. Les dades de prova no han de contaminar les dades reals. Les comprovacions no executades han de quedar identificades, i no es pot activar una versió amb errors crítics.
+> Consulta AGENTS.md, SPEC.md, DESIGN.md i ROADMAP.md abans de treballar. Aplica el principi rector del README. Comunica't en català, explica les propostes amb claredat i respecta les aprovacions, les proves i el control de versions. No inventis dades ni donis per executades operacions no verificades.
 
-Les fases vigents es consulten a [ROADMAP.md](ROADMAP.md). La simplificació a tres fases principals i una d'opcional és una proposta pendent d'incorporar-hi; aquest README no modifica la planificació aprovada.
+7. Proporciona l'enllaç de la carpeta privada de Drive al xat del projecte (o com a font, si l'opció està disponible).
+8. Demana a ChatGPT que comprovi l'accés de lectura i escriptura a Drive, Sheets i, si escau, GitHub. Els permisos i les operacions disponibles depenen del compte i del connector. Si GitHub no permet escriure, l'agent lliurarà la documentació actualitzada perquè es pugui substituir manualment.
 
-## Distribució de la documentació
+### Primera conversa
 
-El README és la guia per a les persones. Els quatre documents següents són la referència de treball de l’agent. La numeració correspon als documents del projecte i es manté per facilitar-ne la consulta.
+Copia aquest missatge al xat del projecte:
 
-| Fitxer | Apartats que conté | Responsabilitat |
-| --- | --- | --- |
-| [AGENTS.md](AGENTS.md) | 0. Principi rector<br>Lectura obligatòria i abast<br>1. Rol i experiència de l'agent<br>3. Normes generals de desenvolupament<br>4. Control de versions<br>11. Integritat i seguretat de les dades<br>12. Validació dels canvis<br>13. Optimització del consum de tokens<br>14. Optimització del rendiment de Google Sheets<br>15. Comunicació amb l'usuari<br>16. Documentació i prioritats | Normes de treball de l’agent. |
-| [SPEC.md](SPEC.md) | 2. Objectiu del projecte<br>5. Full VERSIONS<br>6. Documentació de capçaleres i camps<br>7. Centre de control — DASHBOARD<br>8. Principis financers i comptables<br>10. Arquitectura i organització del document<br>18. Objectius funcionals específics del projecte<br>Migració inicial (proposta de criteris d’acceptació) | Requisits funcionals i regles de negoci. |
-| [DESIGN.md](DESIGN.md) | 7.3. Visualitzacions<br>7.4. Normes de visualització<br>9. Disseny i usabilitat<br>Presentació del full VERSIONS | Presentació, usabilitat i accessibilitat. |
-| [ROADMAP.md](ROADMAP.md) | Fases 0–4 (taula inicial)<br>Requisits transversals<br>Implantació de la usabilitat (proposta)<br>Seguiment inicial | Planificació, seguiment i acceptació. |
+> Analitza el meu Excel original i els quatre documents tècnics. Identifica les funcionalitats existents, els errors i les millores possibles. Comprova els permisos i si ja existeix una versió vàlida a Google Sheets. Proposa un pla senzill i prioritzat amb les decisions que necessites de mi. No modifiquis res fins que aprovi la proposta.
 
-## Metodologia i responsabilitat dels documents
+No cal repetir aquest missatge cada vegada. Els noms dels menús poden variar segons el compte i la versió de ChatGPT.
 
-### AGENTS.md — Governança i comportament de l'agent
+## Com treballarem amb ChatGPT
 
-**Pregunta que respon: Com hem de treballar?**
+1. Explica què necessites amb les teves paraules.
+2. ChatGPT consulta la documentació i proposa una solució.
+3. Valora la proposta i aprova-la o demana canvis.
+4. L'Agent IA desenvolupa, comprova i documenta els canvis autoritzats.
+5. Revisa el resultat i confirma si respon a les necessitats.
 
-Defineix les instruccions que ha de seguir l'agent d'intel·ligència artificial durant tot el cicle de vida del projecte.
+L'Agent IA manté el ROADMAP, el document de seguiment del projecte, amb les tasques completades, en curs, pendents i bloquejades. No has d'editar aquest document. Pregunta directament a ChatGPT:
 
+- En quin punt tenim el projecte? Què recomanes fer ara?
+- Vull incorporar un producte nou.
+- Quant em costa fabricar un quilo de botifarra?
+- Què passa amb el marge si puja un 10 % el preu de la carn?
+- Podem recuperar la versió anterior?
 
-**Quan s'ha d'actualitzar?** Quan vulguem modificar la manera de treballar de l'agent, les normes de desenvolupament o els procediments de control i validació.
+| Eina | Finalitat |
+| --- | --- |
+| ChatGPT | Conversar i gestionar el projecte. |
+| Google Sheets | Introduir dades i consultar costos, preus i marges. |
+| Google Drive | Guardar l'Excel original i les versions de treball. |
+| GitHub | Conservar la documentació tècnica anonimitzada. |
 
-**Què no hi hem d'incloure?** Requisits funcionals específics, fórmules de negoci, normes de disseny visual ni planificació de tasques.
+**Tu coneixes el negoci. ChatGPT t'ajuda amb la tecnologia.**
 
-### SPEC.md — Especificació funcional i de negoci
+## Còpies i recuperació
 
-**Pregunta que respon: Què volem construir i per a qui?**
+L'Excel original es conserva intacte. Els canvis de desenvolupament es fan sobre còpies versionades, amb aprovació i validació. Es mantenen les cinc últimes versions vàlides i l'històric complet al full VERSIONS. L'agent facilita l'enllaç a la versió activa i explica com recuperar-ne una d'anterior. Introduir dades habituals no exigeix crear una nova versió de desenvolupament.
 
-Defineix les necessitats del negoci i les funcionalitats que ha de proporcionar el Google Sheets.
+## Documentació tècnica
 
+No cal llegir aquests documents per utilitzar l'eina. L'Agent IA els consulta i manté actualitzats amb les autoritzacions corresponents.
 
-**Quan s'ha d'actualitzar?** Quan incorporem funcionalitats, modifiquem requisits o canviem criteris de negoci.
+| Document | Finalitat |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | Normes de treball, aprovació, seguretat i validació. |
+| [SPEC.md](SPEC.md) | Funcionalitats i criteris financers. |
+| [DESIGN.md](DESIGN.md) | Disseny, llegibilitat i usabilitat. |
+| [ROADMAP.md](ROADMAP.md) | Planificació i seguiment interactiu. |
 
-**Què no hi hem d'incloure?** Procediments interns de l'agent, decisions purament estètiques ni l'ordre temporal del desenvolupament.
+GitHub és la referència documental. Si els fitxers del projecte de ChatGPT són còpies, cal substituir-los quan s'actualitzin. No publicar dades empresarials, receptes confidencials, fitxers Excel, credencials ni enllaços privats al repositori públic.
 
-### DESIGN.md — Disseny i experiència d'usuari
-
-**Pregunta que respon: Com s'ha de veure i utilitzar l'eina?**
-
-Defineix l'experiència d'usuari i els estàndards visuals que ha de complir el Google Sheets.
-
-
-**Quan s'ha d'actualitzar?** Quan vulguem millorar l'experiència d'usuari, l'accessibilitat, la presentació o la coherència visual.
-
-**Què no hi hem d'incloure?** Fórmules financeres, criteris comptables, polítiques de versionat ni planificació del desenvolupament.
-
-### ROADMAP.md — Planificació i seguiment
-
-**Pregunta que respon: En quin ordre ho construïm i com sabem que està acabat?**
-
-Defineix les fases de desenvolupament, les prioritats, les dependències i els criteris necessaris per considerar cada fase completada.
-
-
-El desenvolupament ha de minimitzar les interaccions innecessàries amb l'usuari, agrupant els canvis relacionats i permetent que l'agent executi les comprovacions internes amb autonomia dins de l'abast aprovat.
-
-**Quan s'ha d'actualitzar?** Quan es completi una fase, canviïn les prioritats, es detectin bloquejos o s'aprovin noves funcionalitats que afectin la planificació.
-
-**Què no hi hem d'incloure?** Definicions detallades de requisits, fórmules, normes visuals ni procediments generals de l'agent.
-
-
-## Relació entre els documents
-
-```mermaid
-flowchart TD
-    R[README: guia del projecte] --> A[AGENTS: normes de treball]
-    R --> S[SPEC: requisits de negoci]
-    R --> D[DESIGN: usabilitat i disseny]
-    R --> P[ROADMAP: planificació]
-    A --> G[Google Sheets]
-    S --> G
-    D --> G
-    P --> G
-    E[Excel original: font de referència] --> G
-    G --> V[Validació i acceptació]
-    V --> U[Usuari final]
-```
-
-Els documents defineixen el desenvolupament; el Google Sheets és l'eina de treball diària. No cal llegir els quatre documents per introduir dades o consultar resultats.
-
-## Treballar habitualment amb el projecte
-
-Una vegada configurat el projecte, no cal repetir el procés inicial.
-
-Per continuar el desenvolupament o sol·licitar millores, només cal obrir una conversa dins del mateix projecte i explicar què es necessita.
-
-Exemples:
-
-- Continua amb la següent fase del ROADMAP.
-- Revisa l'estat actual del projecte.
-- Audita el Google Sheets respecte als quatre documents Markdown.
-- Comprova que els càlculs dels escandalls són correctes.
-- Millora la presentació del DASHBOARD.
-- Proposa millores per facilitar la introducció de dades.
-- Incorpora una nova funcionalitat per simular preus de venda.
-- Comprova que no hi ha errors a les fórmules.
-- Explica'm com puc utilitzar aquesta funcionalitat.
-- Recupera una versió anterior seguint el procediment establert.
-
-## Manteniment del projecte
-
-Quan es modifiqui algun fitxer Markdown, cal substituir la versió anterior a les fonts del projecte.
-
-Quan es generi una nova versió del Google Sheets, cal comprovar que el projecte identifica correctament la nova versió activa i actualitzar-ne l'enllaç si és necessari.
-
-Les operacions habituals de negoci, com actualitzar el preu d'un ingredient o introduir un producte nou, no requereixen modificar els documents Markdown ni generar una nova versió de desenvolupament.
-
-## Documentació de referència
-
-- [Projectes a ChatGPT](https://help.openai.com/es-es/articles/10169521-projects-in-chatgpt)
-- [Centre d'ajuda de ChatGPT](https://help.openai.com/)
-
-Els diagrames utilitzen Mermaid. Si el lector Markdown no els renderitza, els passos escrits de la guia continuen sent suficients.
+Consulta també l'[ajuda de projectes de ChatGPT](https://help.openai.com/es-es/articles/10169521-projects-in-chatgpt).
