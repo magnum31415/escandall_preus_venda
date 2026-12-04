@@ -12,7 +12,7 @@
 
 ## Objectiu
 
-Evolucionar l'eina existent cap a un Google Sheets fiable i fàcil d'utilitzar per calcular costos de fabricació d'embotits i altres productes alimentaris, escandalls, preus de venda i marges, i simular canvis de costos. No es tracta de començar de zero.
+Evolucionar l'eina existent cap a un fitxer Excel (.xlsx) fiable i fàcil d'utilitzar per calcular costos de fabricació d'embotits i altres productes alimentaris, escandalls, preus de venda i marges, i simular canvis de costos. No es tracta de començar de zero.
 
 ## Principi rector
 
@@ -35,7 +35,7 @@ flowchart TD
     C --> D["Proposta de millores segons els documents tècnics"]
     D --> E{"Usuari Senior aprova?"}
     E -->|No| D
-    E -->|Sí| F["Desenvolupament en una còpia de Google Sheets"]
+    E -->|Sí| F["Desenvolupament en una còpia .xlsx a la carpeta de Drive"]
     F --> G["Proves tècniques, financeres i d'ús"]
     G --> H{"Resultat acceptat?"}
     H -->|No| D
@@ -45,7 +45,7 @@ flowchart TD
 ## Instal·lació i configuració
 
 1. Disposa d'un compte de ChatGPT i un de Google amb accés a Drive i Sheets.
-2. Crea una carpeta privada a Google Drive: **Escandall de costos i preus de venda**. Guarda-hi l'Excel original intacte.
+2. Crea una carpeta privada a Google Drive: **Escandall de costos i preus de venda**. Aquesta carpeta serà la ubicació permanent del projecte, on es conservarà l'Excel original intacte i on l'Agent IA crearà i gestionarà totes les noves versions en format Excel (.xlsx). No caldrà crear una carpeta nova per a cada versió.
 3. A ChatGPT, obre Configuració > Plugins o Aplicacions i connecta Google Drive amb els permisos necessaris. Connecta GitHub si està disponible i autoritzat per gestionar la documentació.
 4. Crea un projecte de ChatGPT amb el mateix nom.
 5. Descarrega els cinc fitxers Markdown del [repositori GitHub](https://github.com/magnum31415/escandall_preus_venda) i incorpora'ls a les fonts del projecte, juntament amb el teu Excel original. No pugis l'Excel a GitHub.
@@ -60,7 +60,7 @@ flowchart TD
 
 Copia aquest missatge al xat del projecte:
 
-> Analitza el meu Excel original i els quatre documents tècnics. Identifica les funcionalitats existents, els errors i les millores possibles. Comprova els permisos i si ja existeix una versió vàlida a Google Sheets. Proposa un pla senzill i prioritzat amb les decisions que necessites de mi. No modifiquis res fins que aprovi la proposta.
+> Analitza el meu Excel original i els quatre documents tècnics. Identifica les funcionalitats existents, els errors i les millores possibles. Comprova els permisos i si ja existeix una versió vàlida en format .xlsx dins de la carpeta de Drive. Proposa un pla senzill i prioritzat amb les decisions que necessites de mi. No modifiquis res fins que aprovi la proposta.
 
 No cal repetir aquest missatge cada vegada. Els noms dels menús poden variar segons el compte i la versió de ChatGPT.
 
@@ -83,7 +83,7 @@ L'Agent IA manté el ROADMAP, el document de seguiment del projecte, amb les tas
 | Eina | Finalitat |
 | --- | --- |
 | ChatGPT | Conversar i gestionar el projecte. |
-| Google Sheets | Introduir dades i consultar costos, preus i marges. |
+| Microsoft Excel o Google Sheets en mode Office | Introduir dades i consultar costos, preus i marges sense convertir el fitxer .xlsx. |
 | Google Drive | Guardar l'Excel original i les versions de treball. |
 | GitHub | Conservar la documentació tècnica anonimitzada. |
 
@@ -91,7 +91,7 @@ L'Agent IA manté el ROADMAP, el document de seguiment del projecte, amb les tas
 
 ## Còpies i recuperació
 
-L'Excel original es conserva intacte. Els canvis de desenvolupament es fan sobre còpies versionades, amb aprovació i validació. Es mantenen les cinc últimes versions vàlides i l'històric complet al full VERSIONS. L'agent facilita l'enllaç a la versió activa i explica com recuperar-ne una d'anterior. Introduir dades habituals no exigeix crear una nova versió de desenvolupament.
+L'Excel original es conserva intacte. Els canvis de desenvolupament es fan sobre còpies .xlsx versionades dins de la mateixa carpeta, amb aprovació i validació. Es mantenen les cinc últimes versions vàlides i l'històric complet al full VERSIONS. L'agent facilita l'enllaç a la versió activa i explica com recuperar-ne una d'anterior. Introduir dades habituals no exigeix crear una nova versió de desenvolupament.
 
 ## Documentació tècnica
 
