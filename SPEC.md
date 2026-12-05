@@ -287,6 +287,7 @@ Diferenciar, quan sigui necessari:
 - Fulls de documentació.
   Els fulls obligatoris seran:
 - DASHBOARD.
+- SIMULADOR (full dedicat, independent del DASHBOARD).
 - VERSIONS.
   La resta de fulls dependran de les necessitats funcionals del projecte.
 
@@ -363,6 +364,21 @@ No considerar un cost desconegut com un cost zero.
 - Preus de venda.
 - Marges comercials objectiu.
   Les simulacions no hauran de modificar les dades originals.
+
+### 18.6.1. Full obligatori SIMULADOR
+
+El document haurà de contenir un full dedicat anomenat `SIMULADOR`, independent del DASHBOARD, que concentri els controls, els KPI i els gràfics interactius de simulació.
+
+- Seleccionar producte, recepta i format comercial mitjançant selectors coherents amb les dades mestres.
+- Modificar els paràmetres de l'apartat 18.6 sense editar fórmules ni dades originals.
+- Recalcular automàticament els costos, preus, benefici unitari, marge comercial i markup quan hi hagi dades suficients.
+- Comparar l'escenari de referència amb el simulat, amb desviacions absolutes i percentuals quan siguin calculables.
+- Mostrar KPI i gràfics dinàmics dins del mateix full; els gràfics comparatius han de reaccionar als selectors i als paràmetres.
+- Permetre restablir els paràmetres de referència sense modificar les dades de negoci.
+- Identificar resultats negatius, provisionals o incomplets; no presentar costos parcials com a complets ni dades desconegudes com a zero.
+- Incorporar notes descriptives a tots els controls, paràmetres, camps de resultat i KPI, segons l'apartat 6.
+- Prioritzar fórmules, selectors i gràfics compatibles amb Excel (.xlsx) i Google Sheets en mode Office, sense scripts ni dependències externes no aprovades.
+- Aplicar DESIGN.md, apartat 9.7, i validar el recàlcul, els gràfics, el restabliment i la preservació de les dades originals.
 
 ### 18.7. Escalabilitat
   L'arquitectura haurà de permetre incrementar el nombre de productes, receptes, ingredients i formats comercials sense necessitat de redissenyar el document.
