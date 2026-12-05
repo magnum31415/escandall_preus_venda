@@ -198,6 +198,18 @@ Paleta obligatòria per a les files de dades (la numeració comença a la primer
 - Verificar la configuració regional, la zona horària i els formats després de cada modificació. Si un canvi regional pot afectar fórmules, dates o interpretació de dades, analitzar-ne l'impacte i executar proves de regressió.
 
 
+### 9.7. Disseny del full SIMULADOR
+
+- Concentrar tots els controls, KPI i gràfics de simulació al full dedicat SIMULADOR, separat del DASHBOARD.
+- Organitzar la pantalla en blocs de selecció, paràmetres manuals, resultats i gràfics; utilitzar instruccions breus i desplegables accessibles per a l'Usuari Senior.
+- Diferenciar clarament entrades manuals, valors de referència i resultats calculats; aplicar les normes de llegibilitat, colors i formats dels apartats 9.1–9.6.
+- Mostrar targetes KPI grans amb cost unitari, preu sense IVA, benefici unitari i marge comercial quan les dades siguin suficients.
+- Incorporar gràfics dinàmics de comparació entre l'escenari de referència i el simulat i de composició dels costos; incorporar gràfics de sensibilitat del marge respecte al preu i de llindar de rendibilitat quan les dades validades ho permetin.
+- Vincular els gràfics a fórmules o rangs calculats que s'actualitzin automàticament en modificar selectors i paràmetres. Utilitzar gràfics compatibles amb Excel (.xlsx) i Google Sheets en mode Office.
+- Mostrar títols, unitats, llegendes i etiquetes llegibles, sense superposicions; diferenciar escenaris i alertes també mitjançant text.
+- Incorporar una manera senzilla de restablir els paràmetres de referència, sense exigir scripts ni editar fórmules.
+- Verificar les notes descriptives, els selectors, l'actualització dels KPI i gràfics, el restabliment i la llegibilitat al 100 %; documentar qualsevol limitació de compatibilitat o validació visual.
+
 ## Presentació del full VERSIONS
 
 - Congelar les capçaleres i aplicar la paleta i l’alternança de files definides en aquest document.
