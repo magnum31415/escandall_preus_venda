@@ -291,6 +291,26 @@ Diferenciar, quan sigui necessari:
 - VERSIONS.
   La resta de fulls dependran de les necessitats funcionals del projecte.
 
+### Diagrama de l'arquitectura funcional
+
+```mermaid
+flowchart TD
+    E["Escandall de costos i preus de venda<br/>Microsoft Excel (.xlsx)"]
+    E --> D["DASHBOARD<br/>Control financer"]
+    E --> S["SIMULADOR<br/>Simulació interactiva"]
+    E --> V["VERSIONS<br/>Traçabilitat"]
+    M["Dades mestres i motors de càlcul<br/>Ingredients, receptes, productes, costos i producció"]
+    M --> D
+    M --> S
+    E -.-> M
+    classDef principal fill:#173650,color:#ffffff,stroke:#173650
+    classDef full fill:#EDF3F7,color:#172B3B,stroke:#244B69
+    class E principal
+    class D,S,V,M full
+```
+
+El DASHBOARD i el SIMULADOR consumeixen les dades mestres i els motors de càlcul. El SIMULADOR manté els paràmetres dels escenaris separats de les dades originals. VERSIONS registra els canvis del document i no intervé en els càlculs financers.
+
 ### 10.1. Principis d'arquitectura
 - Centralitzar les dades mestres.
 - Evitar duplicar informació.
